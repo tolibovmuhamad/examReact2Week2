@@ -159,8 +159,8 @@ const FoldersPage: React.FC = () => {
     folderContacts.forEach((c) => {
       const contactDebts = debts.filter((d) => d.contact_id === c.id);
       contactDebts.forEach((d) => {
-        const payments = useDebtStore.getState().payments[d.id] || [];
-        const paidAmt = payments.reduce((sum, p) => sum + p.amount, 0);
+        const payments = useDebtStore((state) => state.payments[d.id]) || [];
+        const paidAmt = payments.reduce((sum: number, p: { amount: number }) => sum + p.amount, 0);
         const unpaidAmt = Math.max(0, d.amount - (d.status === 'paid' ? d.amount : paidAmt));
 
         if (d.status !== 'paid') {
